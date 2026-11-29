@@ -56,8 +56,8 @@ function useBeam() {
     c.width = c.height = 512;
     const g = c.getContext("2d")!;
     const fill = g.createLinearGradient(0, 0, 0, 512);
-    fill.addColorStop(0, "#f2a3a3");
-    fill.addColorStop(0.45, "#a33a3a");
+    fill.addColorStop(0, "#ffd6d6");
+    fill.addColorStop(0.45, "#d06a6a");
     fill.addColorStop(1, "#2a0606");
     g.fillStyle = fill;
     g.fillRect(0, 0, 512, 512);
@@ -155,9 +155,9 @@ function Logo({ reduced }: { reduced: boolean }) {
             temporalDistortion={0.04}
             iridescence={0.55}
             iridescenceIOR={1.3}
-            color="#ffe3e3"
+            color="#fff0f0"
             attenuationColor="#9f3535"
-            attenuationDistance={1.8}
+            attenuationDistance={3}
             background={beam}
             samples={6}
             resolution={384}
@@ -181,11 +181,11 @@ export function GlassLogo({ reduced = false }: { reduced?: boolean }) {
         <Logo reduced={reduced} />
         {/* Studio lights in brand colours: a white beam from above, rose and yellow rims like reference 1. */}
         <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" intensity={6} position={[0, 5, -1]} rotation-x={Math.PI / 2} scale={[8, 2, 1]} />
+          <Lightformer form="rect" intensity={9} position={[0, 5, -1]} rotation-x={Math.PI / 2} scale={[8, 2, 1]} />
           <Lightformer form="rect" intensity={4} color="#d97e7e" position={[-5, 0.5, 0]} rotation-y={Math.PI / 2} scale={[3, 8, 1]} />
           <Lightformer form="rect" intensity={2.6} color="#efea55" position={[5, -1, -1]} rotation-y={-Math.PI / 2} scale={[2, 6, 1]} />
           <Lightformer form="ring" intensity={2} color="#a1dcd4" position={[0, 0, -6]} scale={4} />
-          <Lightformer form="rect" intensity={1.2} position={[0, 0, 6]} scale={[6, 3, 1]} />
+          <Lightformer form="rect" intensity={2.6} position={[0, 0, 6]} scale={[6, 3, 1]} />
         </Environment>
       </Canvas>
     </div>
